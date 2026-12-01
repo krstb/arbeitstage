@@ -55,12 +55,12 @@
 <body class="text-white flex flex-col items-center justify-start p-4 pt-4">
 
     <div class="max-w-md w-full card p-8">
-        <h1 class="text-4xl font-bold text-gray-800 mb-6 text-center">Arbeitstage<br>bis zur Rente</h1>
+        <h1 class="text-4xl font-bold text-gray-800 mb-6 text-center leading-tight">Arbeitstage<br>bis zur Rente</h1>
        
         <div class="space-y-4">
             <div class="flex justify-between items-center border-b pb-2">
                 <span class="text-gray-600">Ziel Datum:</span>
-                <button id="target-date-btn" onclick="toggleTargetDate()" title="Klicken zum Wechseln des Zieldatums" class="font-semibold text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-2 py-1 -mr-2 rounded transition-colors cursor-pointer flex items-center gap-1.5">
+                <button id="target-date-btn" onclick="toggleTargetDate()" title="Klicken zum Wechseln des Zieldatums" class="font-semibold text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-2 py-1 rounded transition-colors cursor-pointer flex items-center justify-end gap-1.5">
                     <span id="target-date-label">01.04.2033</span>
                     <span class="text-xs opacity-75">⇄</span>
                 </button>
@@ -93,7 +93,7 @@
     </div>
 
     <div id="debug-section" class="max-w-xl w-full card p-6 mt-6 overflow-x-auto">
-        <h2 class="text-lg font-bold text-gray-700 mb-4">Berechnungs-Details</h2>
+        <h2 class="text-lg font-bold text-gray-700 mb-4">Berechnungsdetails</h2>
         <table class="w-full text-sm text-left border-collapse">
             <thead>
                 <tr class="bg-gray-100">
@@ -110,10 +110,10 @@
     </div>
 
     <script>
-        // Verfügbare Zieldaten (Monat ist 0-basiert: 3 = April) hier kann auch ein dritter Eintrag erfolgen oder die Reihenfolge festgelegt werden
+        // Verfügbare Zieldaten (Monat ist 0-basiert: 3 = April)
         const targetDates = [
-            { label: "01.04.2031", date: new Date(2031, 3, 1) },
-			{ label: "01.04.2033", date: new Date(2033, 3, 1) }
+            { label: "01.04.2033", date: new Date(2033, 3, 1) },
+            { label: "01.04.2031", date: new Date(2031, 3, 1) }
         ];
         let currentTargetIndex = 0;
 
