@@ -244,7 +244,39 @@
             document.getElementById('vacation-days').innerText = totalVacationSum;
         }
 
-        window.onload = calculate;
+        let midnightTimerId = null;
+
+        function scheduleMidnightUpdate() {
+            if (midnightTimerId) {
+                clearTimeout(midnightTimerId);
+            }
+
+            const now = new Date();
+            const nextMidnight = new Date(
+                now.getFullYear(),
+                now.getMonth(),
+                now.getDate() + 1,
+                0, 0, 1, 0
+            );
+            const msUntilMidnight = nextMidnight.getTime() - now.getTime();
+
+            midnightTimerId = setTimeout(() => {
+                calculate();
+                scheduleMidnightUpdate();
+            }, msUntilMidnight);
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                calculate();
+                scheduleMidnightUpdate();
+            }
+        });
+
+        window.onload = () => {
+            calculate();
+            scheduleMidnightUpdate();
+        };
     </script>
 </body>
 </html>
