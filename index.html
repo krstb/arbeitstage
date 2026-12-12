@@ -221,6 +221,7 @@
             }
 
             const vacationPerYear = 30;
+            let totalBruttoSum = 0;
             let totalVacationSum = 0;
             let totalNettoSum = 0;
             const debugBody = document.getElementById('debug-body');
@@ -231,6 +232,7 @@
                 const isFullYear = (stats.calDays >= 365);
                 const yearlyVacation = isFullYear ? 30 : Math.floor((stats.calDays / 365.25) * vacationPerYear);
                 
+                totalBruttoSum += stats.brutto;
                 totalVacationSum += yearlyVacation;
                 const yearlyNetto = stats.brutto - stats.abzug - yearlyVacation;
                 totalNettoSum += yearlyNetto;
@@ -245,6 +247,16 @@
                     </tr>
                 `;
             });
+
+            debugBody.innerHTML += `
+                <tr class="bg-gray-100 font-bold border-t-2 border-gray-300">
+                    <td class="p-2 border text-gray-700">Summe</td>
+                    <td class="p-2 border text-center text-gray-700">${totalBruttoSum.toLocaleString('de-DE')}</td>
+                    <td class="p-2 border text-center text-red-600">${totalHolidayAbzug.toLocaleString('de-DE')}</td>
+                    <td class="p-2 border text-center text-orange-600">${totalVacationSum.toLocaleString('de-DE')}</td>
+                    <td class="p-2 border text-center text-green-700">${totalNettoSum.toLocaleString('de-DE')}</td>
+                </tr>
+            `;
 
             document.getElementById('result-days').innerText = totalNettoSum.toLocaleString('de-DE');
             document.getElementById('holiday-count').innerText = totalHolidayAbzug.toLocaleString('de-DE');
