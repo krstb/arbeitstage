@@ -59,7 +59,10 @@
        
         <div class="space-y-4">
             <div class="flex justify-between items-center border-b pb-2">
-                <span class="text-gray-600">Ziel Datum:</span>
+                <div class="flex items-center gap-2">
+                    <span class="text-gray-600">Ziel:</span>
+                    <span id="target-date-desc" class="text-gray-500">65 Jahre (45 vers.)</span>
+                </div>
                 <button id="target-date-btn" onclick="toggleTargetDate()" title="Klicken zum Wechseln des Zieldatums" class="font-semibold text-blue-600 hover:text-blue-800 hover:bg-blue-50 px-2 py-1 rounded transition-colors cursor-pointer flex items-center justify-end gap-1.5">
                     <span id="target-date-label">01.04.2031</span>
                     <span class="text-xs opacity-75">⇄</span>
@@ -112,15 +115,19 @@
     <script>
         // Verfügbare Zieldaten (Monat ist 0-basiert: 3 = April)
         const targetDates = [
-            { label: "01.04.2031", date: new Date(2031, 3, 1) },
-            { label: "01.10.2031", date: new Date(2031, 10, 1) }
+            { label: "01.04.2031", desc: "65 Jahre (45 vers.)", date: new Date(2031, 4, 1) },
+            { label: "01.10.2031", desc: "65 Jahre neu", date: new Date(2031, 10, 1) },
+            { label: "01.04.2033", desc: "67 Jahre", date: new Date(2033, 04, 1) },
+            { label: "01.04.2029", desc: "63 Jahre (-14%)", date: new Date(2029, 04, 1) }
         ];
         let currentTargetIndex = 0;
 
         // Zwischen den Zieldaten umschalten
         function toggleTargetDate() {
             currentTargetIndex = (currentTargetIndex + 1) % targetDates.length;
-            document.getElementById('target-date-label').innerText = targetDates[currentTargetIndex].label;
+            const currentTarget = targetDates[currentTargetIndex];
+            document.getElementById('target-date-label').innerText = currentTarget.label;
+            document.getElementById('target-date-desc').innerText = currentTarget.desc;
             calculate();
         }
 
