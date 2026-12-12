@@ -100,12 +100,12 @@
         <table class="w-full text-sm text-left border-collapse">
             <thead>
                 <tr class="bg-gray-100">
-                    <th class="p-2 border text-gray-700">Kalender-<br>jahr</th>
-                    <th class="p-2 border text-center text-gray-700">Kalender-<br>tage</th>
+                    <th class="p-2 border text-center text-gray-700">Jahr</th>
+                    <th class="p-2 border text-center text-gray-700">Kalendertage</th>
                     <th class="p-2 border text-center text-gray-700">Werktage<br>(Mo - Fr)</th>
-                    <th class="p-2 border text-center text-red-600">Feier-<br>tage</th>
-                    <th class="p-2 border text-center text-orange-600">Urlaubs-<br>tage</th>
-                    <th class="p-2 border text-center font-bold text-green-700">Netto-<br>Tage</th>
+                    <th class="p-2 border text-center text-red-600">Feiertage</th>
+                    <th class="p-2 border text-center text-orange-600">Urlaub</th>
+                    <th class="p-2 border text-center font-bold text-green-700">Netto-Tage</th>
                 </tr>
             </thead>
             <tbody id="debug-body" class="text-gray-800">
@@ -242,7 +242,7 @@
 
                 debugBody.innerHTML += `
                     <tr>
-                        <td class="p-2 border font-medium">${year}</td>
+                        <td class="p-2 border text-center font-medium">${year}</td>
                         <td class="p-2 border text-center">${stats.calDays.toLocaleString('de-DE')}</td>
                         <td class="p-2 border text-center">${stats.brutto}</td>
                         <td class="p-2 border text-center text-red-600">${stats.abzug.toLocaleString('de-DE')}</td>
@@ -254,7 +254,7 @@
 
             debugBody.innerHTML += `
                 <tr class="bg-gray-100 font-bold border-t-2 border-gray-300">
-                    <td class="p-2 border text-gray-700">Summe</td>
+                    <td class="p-2 border text-center text-gray-700">Summe</td>
                     <td class="p-2 border text-center text-gray-700">${totalCalDaysSum.toLocaleString('de-DE')}</td>
                     <td class="p-2 border text-center text-gray-700">${totalBruttoSum.toLocaleString('de-DE')}</td>
                     <td class="p-2 border text-center text-red-600">${totalHolidayAbzug.toLocaleString('de-DE')}</td>
